@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal Koko SMKSAT</title>
+<meta name="description" content="Portal pendaftaran kokurikulum SMK Sultan Ahmad Tajuddin">
+<meta name="theme-color" content="#0b6346">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Koko SMKSAT">
+<style>
+  html,body{margin:0;height:100%;background:#0b6346;font-family:system-ui,-apple-system,Roboto,sans-serif}
+  #portal{position:fixed;top:0;left:0;width:100%;height:calc(100% - 34px);border:0;background:#fff}
+  #muat{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(#0f7a55,#064a33);color:#fff;text-align:center;padding:24px;transition:opacity .4s}
+  #muat img{width:132px;height:132px;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  #muat h1{margin:0;font-size:22px}
+  #muat p{margin:0;opacity:.85;font-size:15px}
+  .putar{width:30px;height:30px;border:3px solid rgba(255,255,255,.3);border-top-color:#ffd36b;border-radius:50%;animation:p 1s linear infinite}
+  @keyframes p{to{transform:rotate(360deg)}}
+  #bawah{position:fixed;left:0;right:0;bottom:0;height:34px;padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;background:#0b6346;font-size:13px}
+  #bawah a,#muat a{color:#ffd36b;text-decoration:none;font-weight:600}
+  #sandaran{display:none;font-size:14px}
+  @media (prefers-reduced-motion:reduce){.putar{animation:none}}
+</style>
+</head>
+<body>
+<iframe id="portal" title="Portal Koko SMKSAT" allow="clipboard-write" src="https://script.google.com/macros/s/AKfycbxbIX1FNFzj8NhkX6jX8A5_Z5uu-_ipqH4HOk9yYJe4uINJcxxJcFsaezM6qmTOQBpv/exec"></iframe>
+<div id="muat">
+  <img src="icon-512.png" alt="">
+  <h1>Portal Koko SMKSAT</h1>
+  <div class="putar"></div>
+  <p>Memuatkan portal…</p>
+  <p id="sandaran">Lambat sangat? <a href="https://script.google.com/macros/s/AKfycbxbIX1FNFzj8NhkX6jX8A5_Z5uu-_ipqH4HOk9yYJe4uINJcxxJcFsaezM6qmTOQBpv/exec">Buka terus portal ↗</a></p>
+</div>
+<div id="bawah"><a href="https://script.google.com/macros/s/AKfycbxbIX1FNFzj8NhkX6jX8A5_Z5uu-_ipqH4HOk9yYJe4uINJcxxJcFsaezM6qmTOQBpv/exec">Portal tak keluar? Buka terus ↗</a></div>
+<script>
+{
+  const muat=document.getElementById('muat');
+  const tutup=()=>{muat.style.opacity='0';setTimeout(()=>muat.remove(),400)};
+  document.getElementById('portal').addEventListener('load',tutup);
+  setTimeout(()=>{const s=document.getElementById('sandaran');if(s)s.style.display='block'},8000);
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
